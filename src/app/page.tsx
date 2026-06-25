@@ -1,3 +1,4 @@
+import { Intro } from "@/components/Intro";
 import { Nav } from "@/components/Nav";
 import { Hero } from "@/components/Hero";
 import { Marquee } from "@/components/Marquee";
@@ -17,6 +18,7 @@ import { CustomerService } from "@/components/CustomerService";
 export default function Home() {
   return (
     <>
+      <Intro />
       <Nav />
       <main className="relative">
         <Hero />

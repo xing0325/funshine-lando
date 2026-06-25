@@ -111,6 +111,11 @@ html.lenis body {
   overflow: hidden;
 }
 
+/* Lock scroll while the intro cover plays */
+html.intro-lock {
+  overflow: hidden;
+}
+
 @layer utilities {
   /* Scroll-reveal fade-up */
   .reveal {
