@@ -1,0 +1,148 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --font-sans: var(--font-mona), Arial, ui-sans-serif, system-ui, "PingFang SC",
+    "Microsoft YaHei", sans-serif;
+  --font-display: var(--font-brier), var(--font-mona), Arial, sans-serif;
+  --font-heading: var(--font-display);
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.4);
+}
+
+/* ── Lando Norris brand palette (real getComputedStyle values) ─────────── */
+@theme {
+  --color-ln-cream: #f4f4ed;
+  --color-ln-olive: #282c20;
+  --color-ln-ink: #111112;
+  --color-ln-lime: #d2ff00;
+  --color-ln-lime-2: #b2c73a;
+  --color-ln-sage: #dde1d2;
+  --color-ln-sage-gray: #b4b8a5;
+  --color-ln-muted: #535450;
+  --color-ln-surface: #343a26;
+}
+
+:root {
+  --background: #f4f4ed;
+  --foreground: #282c20;
+  --card: #f4f4ed;
+  --card-foreground: #282c20;
+  --primary: #d2ff00;
+  --primary-foreground: #282c20;
+  --secondary: #dde1d2;
+  --muted: #dde1d2;
+  --muted-foreground: #535450;
+  --accent: #d2ff00;
+  --border: rgba(40, 44, 32, 0.14);
+  --input: rgba(40, 44, 32, 0.18);
+  --ring: #b2c73a;
+  --radius: 0.75rem;
+}
+
+.dark {
+  --background: #282c20;
+  --foreground: #f4f4ed;
+  --card: #343a26;
+  --card-foreground: #f4f4ed;
+  --primary: #d2ff00;
+  --primary-foreground: #282c20;
+  --secondary: #3b3c38;
+  --muted: #3b3c38;
+  --muted-foreground: #b4b8a5;
+  --accent: #d2ff00;
+  --border: rgba(244, 244, 237, 0.12);
+  --input: rgba(244, 244, 237, 0.16);
+  --ring: #b2c73a;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html {
+    @apply font-sans;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  img {
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+  section {
+    scroll-margin-top: 84px;
+  }
+}
+
+/* ── Lenis smooth scroll ───────────────────────────────────────────────── */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@layer utilities {
+  /* Scroll-reveal fade-up */
+  .reveal {
+    opacity: 0;
+    transform: translateY(42px);
+    transition:
+      opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  @keyframes ln-marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  .animate-marquee {
+    animation: ln-marquee 30s linear infinite;
+  }
+}
